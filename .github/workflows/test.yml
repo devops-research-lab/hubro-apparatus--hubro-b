@@ -1,19 +1,26 @@
 name: Run Lint and Tests
-on: push
 jobs:
   build:
     strategy:
       matrix:
-        os: [ubuntu-latest, macOS-latest, windows-latest]
-        node-version: [22.x, 23.x]
+        os:
+        - ubuntu-latest
+        - macOS-latest
+        - windows-latest
+        node-version:
+        - 22.x
+        - 23.x
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-      - run: npm install
-      - run: npm run lint
-      - run: npm test
-      - run: npm run types
+    - uses: actions/checkout@v4
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+    - run: npm install
+    - run: npm run lint
+    - run: npm test
+    - run: npm run types
+'on':
+  push: null
+  workflow_dispatch: null
